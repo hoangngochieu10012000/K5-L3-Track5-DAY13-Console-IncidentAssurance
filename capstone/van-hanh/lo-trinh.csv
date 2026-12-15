@@ -1,5 +1,9 @@
 quy,viec,chu,ket_qua_do_duoc,kpi_lien_quan
-Q1,…,…,…,…
-Q2,…,…,…,…
-Q3,…,…,…,…
-Q4,…,…,…,…
+Q1,Thiết lập cổng duyệt thay đổi bắt buộc và chạy bộ kiểm thử hồi quy trước mọi lần đổi cấu hình trợ lý AI,RR_AI,100% thay đổi cấu hình trên môi trường sản xuất có biên bản duyệt và 0 thay đổi nóng chưa duyệt,Tỷ lệ thay đổi AI có kiểm thử trước phát hành
+Q1,Đàm phán phụ lục hợp đồng NovaLM bổ sung điều khoản cấm dùng dữ liệu huấn luyện và SLA báo sự cố trong 24 giờ,PHAP_CHE,1 phụ lục hợp đồng được ký kết và độ đầy đủ ML-BOM đạt tối thiểu 75/100,Tỷ lệ hợp đồng nhà cung cấp AI đủ điều khoản bảo đảm
+Q2,Chuẩn hóa phân loại dữ liệu và triển khai kho che dữ liệu cá nhân theo phiên trước khi gửi tới mô hình ngoài,CHU_DL,100% trường dữ liệu khách hàng có chủ nghiệp vụ và 0 giá trị PII thô gửi trực tiếp ra NovaLM,Độ phủ catalog dữ liệu khách hàng
+Q2,Tổ chức diễn tập sự cố AI và kiểm tra quy trình thông báo 72 giờ theo Luật 91/2025 cho toàn bộ đội phản ứng,DPO,Hoàn thành 2 buổi diễn tập với thời gian khoanh vùng sự cố mức 1 dưới 30 phút,Thời gian khoanh vùng sự cố mức 1
+Q3,Triển khai niêm phong nhật ký trợ lý định kỳ bằng chuỗi băm có nhân chứng độc lập và cảnh báo tự động khi rào chắn bị tắt,AN_NINH,100% nhật ký vận hành hằng ngày được niêm phong và thời gian phát hiện tắt rào chắn dưới 15 phút,Thời gian phát hiện sự cố AI
+Q3,Hoàn thiện kiểm định công bằng và cập nhật model card cho toàn bộ hệ thống AI rủi ro cao theo sổ đăng ký AI,RR_AI,100% (4/4) hệ thống AI trong danh mục có hồ sơ kiểm định và model card cập nhật,Tỷ lệ hệ thống AI rủi ro cao được kiểm định độc lập
+Q4,Thực hiện đánh giá tuân thủ nội bộ theo khung ISO/IEC 42001 và Luật 134/2025 cho toàn bộ danh mục AI của CaseCo,RR_AI,1 báo cáo kiểm toán nội bộ với ít nhất 90% tiêu chí kiểm soát đạt và không có lỗi nghiêm trọng tồn đọng,Tỷ lệ đóng hành động khắc phục sự cố đúng hạn
+Q4,Đào tạo bắt buộc về sử dụng AI tạo sinh an toàn và nhận diện lừa đảo deepfake cho nhân sự tuyến 1 và tài chính,CHU_HT,Tối thiểu 95% nhân sự hoàn thành khóa học và vượt qua bài kiểm tra tình huống,Tỷ lệ nhân sự hoàn thành đào tạo quản trị AI

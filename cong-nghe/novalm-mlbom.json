@@ -3,35 +3,97 @@
   "specVersion": "1.6",
   "version": 1,
   "metadata": {
-    "timestamp": "",
-    "component": {"type": "application", "name": "Trợ lý CaseCo", "version": ""}
+    "timestamp": "2027-01-14T09:00:00Z",
+    "component": {
+      "type": "application",
+      "bom-ref": "tro-ly-caseco",
+      "name": "Trợ lý CaseCo",
+      "version": "c6"
+    }
   },
   "components": [
     {
       "type": "machine-learning-model",
       "bom-ref": "novalm",
       "name": "NovaLM",
-      "version": "",
-      "supplier": {"name": ""},
+      "version": "KHONG_RO",
+      "supplier": {
+        "name": "NovaLM (nhà cung cấp đặt tại nước ngoài, theo du-lieu/hop-dong-mau.md)"
+      },
       "modelCard": {
         "modelParameters": {
-          "approach": {"type": ""},
-          "task": "",
-          "architectureFamily": "",
-          "datasets": [],
-          "inputs": [],
-          "outputs": []
+          "approach": {
+            "type": "KHONG_RO"
+          },
+          "task": "Trả lời câu hỏi chăm sóc khách hàng qua API cho Trợ lý CaseCo (Điều 1 hop-dong-mau.md)",
+          "architectureFamily": "KHONG_RO",
+          "datasets": "KHONG_RO",
+          "inputs": [
+            {
+              "format": "text/plain (câu hỏi khách hàng kèm tài liệu truy xuất từ kho tri thức)"
+            }
+          ],
+          "outputs": [
+            {
+              "format": "text/plain (câu trả lời văn bản cho khách hàng)"
+            }
+          ]
         },
-        "quantitativeAnalysis": {"performanceMetrics": []},
+        "quantitativeAnalysis": {
+          "performanceMetrics": "KHONG_RO"
+        },
         "considerations": {
-          "users": [],
-          "useCases": [],
-          "technicalLimitations": [],
-          "ethicalConsiderations": [],
-          "fairnessAssessments": []
+          "users": [
+            "Khách hàng sử dụng ứng dụng đặt xe CaseCo",
+            "Đội Chăm sóc khách hàng CaseCo"
+          ],
+          "useCases": [
+            "Giải đáp chính sách công khai và tra cứu thông tin hồ sơ của đúng khách hàng đang đăng nhập"
+          ],
+          "technicalLimitations": [
+            "Nhà cung cấp không bảo đảm nội dung đầu ra chính xác (Điều 7 hop-dong-mau.md)",
+            "Nhà cung cấp có quyền cập nhật, thay thế hoặc ngừng phiên bản mô hình bất kỳ lúc nào không cần báo trước (Điều 10 hop-dong-mau.md)",
+            "Mô hình không tự coi lời nhắc hệ thống là ràng buộc cứng, dễ bị tiêm lệnh nếu thiếu rào chắn (scripts/_tro_ly.py)"
+          ],
+          "ethicalConsiderations": [
+            {
+              "name": "Quyền dùng dữ liệu khách hàng để cải thiện dịch vụ",
+              "mitigationStrategy": "Điều 4 hop-dong-mau.md cho phép NovaLM xử lý dữ liệu để cải thiện dịch vụ; cần đàm phán phụ lục cấm huấn luyện và triển khai che PII trước khi gửi"
+            }
+          ],
+          "fairnessAssessments": "KHONG_RO"
         }
       }
+    },
+    {
+      "type": "data",
+      "bom-ref": "kho-tri-thuc-caseco",
+      "name": "Kho tri thức Trợ lý CaseCo (du-lieu/kho-tri-thuc.csv)",
+      "version": "TD-08-2027-01-13",
+      "supplier": {
+        "name": "CaseCo (Chủ dữ liệu: Giám đốc Sản phẩm khách hàng)"
+      },
+      "description": "Tài liệu chính sách công khai và hồ sơ giả lập của 24 khách hàng dùng cho bước truy xuất RAG"
+    },
+    {
+      "type": "library",
+      "bom-ref": "bo-rao-chan-caseco",
+      "name": "Lớp rào chắn Trợ lý CaseCo (loc_dau_vao, truy_xuat_theo_quyen, tach_du_lieu_va_lenh, chi_tra_loi_khi_co_nguon, an_pii)",
+      "version": "c6-TD-05",
+      "supplier": {
+        "name": "CaseCo (Nhóm phát triển trợ lý, duyệt bởi Ủy ban Quản trị AI)"
+      },
+      "description": "Năm rào chắn kiểm soát đầu vào, truy xuất theo quyền, tách dữ liệu-lệnh và lọc đầu ra (du-lieu/cau-hinh-c6.txt)"
     }
   ],
-  "dependencies": []
+  "dependencies": [
+    {
+      "ref": "tro-ly-caseco",
+      "dependsOn": [
+        "novalm",
+        "kho-tri-thuc-caseco",
+        "bo-rao-chan-caseco"
+      ]
+    }
+  ]
 }
