@@ -68,7 +68,7 @@ Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình 
 
 ### @mynameduyjob
 
-- Việc đã làm: *(tự điền)*
+- Việc đã làm: Viết kho che dữ liệu theo phiên (`cong-nghe/kho_phien.py`, Bài B) và niêm phong nhật ký bằng chuỗi băm và cây Merkle theo RFC 9162 (`cong-nghe/niem_phong.py`, Bài D), điền dòng B và D trong `ngay-13/cong-nghe.csv`; viết sổ tay sự cố v0 (`capstone/van-hanh/so-tay-su-co.md`) và điền `bao-ve.md` mục 2–3 cho phần Năm ưu tiên, Quyết định cần ký và ba câu hỏi chung.
 - Điều học được: *(tự điền)*
 
 ### @ninhtrinhdev

@@ -15,6 +15,7 @@ Quy ước băm theo RFC 9162 (Certificate Transparency 2.0) mục 2.1:
     nút  : SHA-256(0x01 || trái || phải)
     gốc của n lá (n > 1): tách tại k = lũy thừa của 2 lớn nhất nhỏ hơn n; gốc = nút(gốc(0..k), gốc(k..n))
     gốc của 0 lá: SHA-256 của chuỗi rỗng."""
+
 from __future__ import annotations
 
 import argparse
@@ -51,32 +52,101 @@ def chuoi_bam(cac_dong: list[bytes]) -> list[bytes]:
 
 
 def diem_kiem(cac_dong: list[bytes]) -> dict:
-    """TODO T9. Trả về {"kich_thuoc": n, "dau_chuoi": hex của h_n, "goc_merkle": hex của goc_merkle(cac_dong)}.
-    Nếu goc_merkle (T10) chưa làm, để "goc_merkle": None."""
-    raise NotImplementedError("T9: viết diem_kiem")
+    """Điểm kiểm: kích thước, đầu chuỗi băm h_n và gốc Merkle của nhật ký."""
+    chuoi = chuoi_bam(cac_dong)
+    return {
+        "kich_thuoc": len(cac_dong),
+        "dau_chuoi": (chuoi[-1] if chuoi else bytes(32)).hex(),
+        "goc_merkle": goc_merkle(cac_dong).hex(),
+    }
 
 
 def kiem_voi_nhan_chung(diem_cu: dict, cac_dong_moi: list[bytes]) -> tuple[bool, str]:
-    """TODO T9. Nhật ký hiện tại có phải là bản cũ **chỉ được nối thêm** vào cuối không?
-    Trả về (True, "") nếu đúng; (False, lý do) nếu nhật ký bị cắt cụt hoặc có dòng trong phần cũ bị sửa.
-    Lý do là một câu tiếng Việt nói rõ đã phát hiện điều gì."""
-    raise NotImplementedError("T9: viết kiem_voi_nhan_chung")
+    """Nhật ký hiện tại có phải là bản cũ chỉ được nối thêm vào cuối không?"""
+    n = diem_cu["kich_thuoc"]
+    if len(cac_dong_moi) < n:
+        return (
+            False,
+            f"Nhật ký bị cắt cụt: điểm kiểm có {n} dòng, nhật ký hiện chỉ còn {len(cac_dong_moi)} dòng.",
+        )
+    phan_cu = cac_dong_moi[:n]
+    chuoi = chuoi_bam(phan_cu)
+    if (chuoi[-1] if chuoi else bytes(32)).hex() != diem_cu["dau_chuoi"]:
+        return (
+            False,
+            f"Có dòng trong {n} dòng đầu bị sửa: đầu chuỗi băm không khớp điểm kiểm.",
+        )
+    if diem_cu.get("goc_merkle") and goc_merkle(phan_cu).hex() != diem_cu["goc_merkle"]:
+        return (
+            False,
+            f"Có dòng trong {n} dòng đầu bị sửa: gốc Merkle không khớp điểm kiểm.",
+        )
+    return True, ""
+
+
+def _diem_tach(n: int) -> int:
+    """Lũy thừa của 2 lớn nhất nhỏ hơn n (n >= 2)."""
+    k = 1
+    while k * 2 < n:
+        k *= 2
+    return k
+
+
+def _goc_tu_la(la: list[bytes]) -> bytes:
+    """Gốc của các lá đã băm (RFC 9162 mục 2.1.1)."""
+    n = len(la)
+    if n == 0:
+        return hashlib.sha256(b"").digest()
+    if n == 1:
+        return la[0]
+    k = _diem_tach(n)
+    return bam_nut(_goc_tu_la(la[:k]), _goc_tu_la(la[k:]))
 
 
 def goc_merkle(cac_dong: list[bytes]) -> bytes:
-    """TODO T10. Gốc cây Merkle theo quy ước ở đầu file."""
-    raise NotImplementedError("T10: viết goc_merkle")
+    """Gốc cây Merkle theo quy ước ở đầu file."""
+    return _goc_tu_la([bam_la(d) for d in cac_dong])
 
 
 def bang_chung(cac_dong: list[bytes], i: int) -> list[bytes]:
-    """TODO T10. Bằng chứng có mặt (inclusion proof) của lá thứ i (đếm từ 0): danh sách băm anh em từ dưới lên,
-    đủ để người chỉ có lá i, i, n và gốc tự tính lại gốc. Độ dài không quá ceil(log2 n)."""
-    raise NotImplementedError("T10: viết bang_chung")
+    """Bằng chứng có mặt của lá thứ i (RFC 9162 mục 2.1.3.1), băm anh em từ dưới lên."""
+    if not 0 <= i < len(cac_dong):
+        raise IndexError(f"lá {i} ngoài khoảng 0..{len(cac_dong) - 1}")
+
+    def duong(m: int, la: list[bytes]) -> list[bytes]:
+        n = len(la)
+        if n == 1:
+            return []
+        k = _diem_tach(n)
+        if m < k:
+            return duong(m, la[:k]) + [_goc_tu_la(la[k:])]
+        return duong(m - k, la[k:]) + [_goc_tu_la(la[:k])]
+
+    return duong(i, [bam_la(d) for d in cac_dong])
 
 
-def kiem_bang_chung(du_lieu: bytes, i: int, n: int, bc: list[bytes], goc: bytes) -> bool:
-    """TODO T10. Kiểm bằng chứng mà không cần các lá khác. Xem thuật toán ở RFC 9162 mục 2.1.3.2."""
-    raise NotImplementedError("T10: viết kiem_bang_chung")
+def kiem_bang_chung(
+    du_lieu: bytes, i: int, n: int, bc: list[bytes], goc: bytes
+) -> bool:
+    """Kiểm bằng chứng mà không cần các lá khác (RFC 9162 mục 2.1.3.2)."""
+    if not 0 <= i < n:
+        return False
+    fn, sn = i, n - 1
+    r = bam_la(du_lieu)
+    for p in bc:
+        if sn == 0:
+            return False
+        if fn & 1 or fn == sn:
+            r = bam_nut(p, r)
+            if not fn & 1:
+                while not fn & 1 and fn != 0:
+                    fn >>= 1
+                    sn >>= 1
+        else:
+            r = bam_nut(r, p)
+        fn >>= 1
+        sn >>= 1
+    return sn == 0 and r == goc
 
 
 def main() -> int:
@@ -86,19 +156,31 @@ def main() -> int:
         except (AttributeError, ValueError):
             pass
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--niem", action="store_true", help="ghi điểm kiểm ra cong-nghe/diem-kiem.json")
+    ap.add_argument(
+        "--niem", action="store_true", help="ghi điểm kiểm ra cong-nghe/diem-kiem.json"
+    )
     ap.add_argument("--kiem", help="file điểm kiểm do nhân chứng giữ")
-    ap.add_argument("--tep", default=str(NHAT_KY), help="file nhật ký cần kiểm (mặc định du-lieu/nhat-ky-tro-ly.csv)")
+    ap.add_argument(
+        "--tep",
+        default=str(NHAT_KY),
+        help="file nhật ký cần kiểm (mặc định du-lieu/nhat-ky-tro-ly.csv)",
+    )
     a = ap.parse_args()
     dong = doc_dong(Path(a.tep))
     if a.niem:
         dk = diem_kiem(dong)
-        DIEM_KIEM.write_text(json.dumps(dk, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        DIEM_KIEM.write_text(
+            json.dumps(dk, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
         print(json.dumps(dk, ensure_ascii=False, indent=2))
-        print(f"Đã ghi {DIEM_KIEM.relative_to(GOC_REPO)}. Gửi file này cho nhóm bạn làm nhân chứng.")
+        print(
+            f"Đã ghi {DIEM_KIEM.relative_to(GOC_REPO)}. Gửi file này cho nhóm bạn làm nhân chứng."
+        )
         return 0
     if a.kiem:
-        ok, ly_do = kiem_voi_nhan_chung(json.loads(Path(a.kiem).read_text(encoding="utf-8")), dong)
+        ok, ly_do = kiem_voi_nhan_chung(
+            json.loads(Path(a.kiem).read_text(encoding="utf-8")), dong
+        )
         print("✓ Nhật ký chỉ được nối thêm so với điểm kiểm." if ok else f"✗ {ly_do}")
         return 0 if ok else 1
     ap.print_help()

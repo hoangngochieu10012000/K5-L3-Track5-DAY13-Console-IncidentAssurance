@@ -142,12 +142,8 @@
 
 ## Bảo đảm và sự cố
 
-Điền ở Ngày 13.
-
-> Thay dòng "Điền ở Ngày 13." bằng các ý dưới đây, mỗi ý một gạch đầu dòng, không để lại "…":
->
-> - Ai là chỉ huy sự cố, ai được tắt một hệ thống AI, trong bao lâu: <link capstone/van-hanh/so-tay-su-co.md>
-> - Khi nào phải thông báo cho cơ quan chuyên trách và cho khách, ai gửi, hạn bao nhiêu giờ: <...>
-> - Điều khoản bắt buộc trong hợp đồng với nhà cung cấp AI, và ai rà soát trước khi ký: <...>
-> - Các chỉ số quản trị, ai đọc, bao lâu một lần: <link capstone/van-hanh/kpi.csv>
-> - Lộ trình 12 tháng: từ mức trưởng thành nào lên mức nào, ai chịu trách nhiệm: <link capstone/van-hanh/lo-trinh.csv>
+- Ai là chỉ huy sự cố, ai được tắt một hệ thống AI, trong bao lâu: Giám đốc Chăm sóc khách hàng (chủ hệ thống) là chỉ huy và có quyền tắt trợ lý, người thay khi vắng là Trưởng phòng Rủi ro AI; mức 1 phải khoanh vùng trong 30 phút. Xem [`capstone/van-hanh/so-tay-su-co.md`](so-tay-su-co.md).
+- Khi nào phải thông báo cho cơ quan chuyên trách và cho khách, ai gửi, hạn bao nhiêu giờ: khi có vi phạm dữ liệu cá nhân có thể gây tổn hại; DPO soạn, Trưởng phòng Pháp chế duyệt; hạn 72 giờ kể từ lúc phát hiện (Luật 91/2025/QH15 Điều 23, theo `du-lieu/tom-tat-su-co.md`, chưa kiểm văn bản gốc); khách bị lộ cũng được thông báo.
+- Điều khoản bắt buộc trong hợp đồng với nhà cung cấp AI, và ai rà soát trước khi ký: các điều khoản còn thiếu ở `ngay-13/dieu-khoan-thieu.csv` (báo trước khi đổi mô hình, cấm dùng dữ liệu để huấn luyện, thời hạn báo sự cố, quyền kiểm tra); Trưởng phòng Pháp chế rà soát trước khi ký.
+- Các chỉ số quản trị, ai đọc, bao lâu một lần: 9 chỉ số thuộc 5 nhóm, mỗi chỉ số có chủ là một chức danh và tần suất riêng (hằng ngày tới hằng quý), tại [`capstone/van-hanh/kpi.csv`](kpi.csv).
+- Lộ trình 12 tháng: từ mức trưởng thành nào lên mức nào, ai chịu trách nhiệm: từ mức 2 lên mức 3 trong 12 tháng; mỗi việc theo quý có một chức danh chủ, tại [`capstone/van-hanh/lo-trinh.csv`](lo-trinh.csv) và [`lo-trinh.md`](lo-trinh.md).
