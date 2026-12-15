@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CaseCo · Sự cố, Framework, Năm ưu tiên, Quyết định ký</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0c1729;color:#edf3fb;font:clamp(20px,2vw,28px)/1.5 system-ui}
+section{max-width:1200px;margin:auto;padding:4vh 6vw;min-height:88vh}
+section[hidden]{display:none}
+small{color:#8ad8d1;font-size:.8em;letter-spacing:.04em}
+h1{font-size:1.7em;line-height:1.15;margin:.3em 0 .5em}
+h2{font-size:1em;color:#8ad8d1;margin:0 0 .3em}
+strong{color:#ffd18a}
+p{margin:.3em 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:2em}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2em}
+.card{background:#14243b;border:1px solid #31506f;border-radius:10px;padding:.8em 1em;font-size:.85em;line-height:1.45}
+.card h2{font-size:1.15em}
+.card dt{color:#8ad8d1;margin-top:.45em}
+.card dd{margin:0}
+table{border-collapse:collapse;width:100%;font-size:.88em}
+th,td{text-align:left;padding:.45em .7em;border-bottom:1px solid #31506f;vertical-align:top}
+th{color:#8ad8d1;font-weight:600}
+.note{background:#2a2a14;border:1px solid #8a7a30;border-radius:8px;padding:.6em 1em;font-size:.82em;margin-top:1em}
+aside{font-size:.8em;border-top:1px solid #50647d;margin-top:1.5em;padding-top:.8em;color:#b9c9db}
+button{background:#19324e;color:#fff;border:1px solid #607b99;border-radius:8px;padding:10px 18px;cursor:pointer;font-size:.8em}
+nav{text-align:center;padding-bottom:2vh}
+a{color:#8ad8d1}
+@media (max-width:760px){.grid,.cards{grid-template-columns:1fr}}
+@media print{section[hidden]{display:block}section{page-break-after:always;min-height:90vh}nav{display:none}body{background:#fff;color:#142033}aside,.card dt,h2,small,th{color:#164d65}strong{color:#7a4a00}.card{background:#fff}.note{background:#fff7dd}}
+</style>
+
+<section id="s1"><small>01 / 04 · SỰ CỐ HÔM NAY · 60 GIÂY · @hoangngochieu10012000</small>
+<h1>Khách biết trước công ty:<br>một ảnh chụp màn hình trên mạng</h1>
+<div class="grid">
+<div><h2>Chuyện đã xảy ra</h2>
+<p>Trợ lý CaseCo đưa <strong>địa chỉ nhà của một khách</strong> cho người khác.</p>
+<p>Công ty biết qua mạng xã hội, không qua hệ thống của mình.</p></div>
+<div><h2>Framework lẽ ra bắt ở đâu</h2>
+<p><strong>Trước sự cố:</strong> cổng duyệt thay đổi, kiểm thử đúng cấu hình đang chạy.</p>
+<p><strong>Lúc sự cố:</strong> cảnh báo khi rào chắn bị tắt, mục tiêu dưới 15 phút.</p>
+<p><strong>Sau phát hiện:</strong> khoanh vùng trong 30 phút, báo cơ quan trong 72 giờ.</p></div>
+</div>
+<div class="note">Bản v0 trước diễn tập. Sau Lab 13 thay bằng số lượt lộ, số khách và giờ phát hiện đếm từ nhật ký.</div>
+<aside>Nguồn: capstone/van-hanh/so-tay-su-co.md; kpi.csv (thời gian phát hiện, thời gian khoanh vùng); README.md của đề.</aside>
+</section>
+
+<section id="s2" hidden><small>02 / 04 · FRAMEWORK · 120 GIÂY · @mynameduyjob</small>
+<h1>Ba khối, mỗi khối một người quyết<br>và một chỉ số</h1>
+<div class="cards">
+<div class="card"><h2>Sự cố</h2><dl>
+<dt>Quyết định</dt><dd>Tắt hay giữ trợ lý</dd>
+<dt>Ai quyết</dt><dd>Giám đốc Chăm sóc khách hàng; thay: Trưởng phòng Rủi ro AI</dd>
+<dt>Control</dt><dd>Sổ tay sự cố, khoanh vùng 30 phút</dd>
+<dt>Bằng chứng</dt><dd>so-tay-su-co.md; nhật ký niêm phong</dd>
+<dt>Chỉ số</dt><dd><strong>≤ 30 phút</strong> khoanh vùng mức 1</dd></dl></div>
+<div class="card"><h2>Thay đổi cấu hình AI</h2><dl>
+<dt>Quyết định</dt><dd>Cho đổi cấu hình hay không</dd>
+<dt>Ai quyết</dt><dd>Trưởng phòng Rủi ro AI</dd>
+<dt>Control</dt><dd>Cổng duyệt, kiểm thử đúng cấu hình phát hành</dd>
+<dt>Bằng chứng</dt><dd>nhat-ky-thay-doi.csv</dd>
+<dt>Chỉ số</dt><dd><strong>100%</strong> thay đổi có duyệt và kiểm thử</dd></dl></div>
+<div class="card"><h2>Dữ liệu ra mô hình ngoài</h2><dl>
+<dt>Quyết định</dt><dd>Dữ liệu nào trợ lý được đọc và gửi</dd>
+<dt>Ai quyết</dt><dd>Giám đốc Sản phẩm khách hàng</dd>
+<dt>Control</dt><dd>Kho che theo phiên, truy xuất theo quyền</dd>
+<dt>Bằng chứng</dt><dd>kho_phien.py; dòng B của cong-nghe.csv</dd>
+<dt>Chỉ số</dt><dd><strong>100%</strong> catalog có chủ, cuối Q2</dd></dl></div>
+</div>
+<div class="note">Giới hạn thật: kho che mới che được 16/33 giá trị trong tập nhãn của nhóm. Họ tên, địa chỉ, số thẻ chưa che được.</div>
+<aside>Nguồn: capstone/van-hanh/kpi.csv; ngay-13/cong-nghe.csv (dòng A, B, D); cong-nghe/niem_phong.py (niêm phong nhật ký).</aside>
+</section>
+
+<section id="s3" hidden><small>03 / 04 · NĂM ƯU TIÊN · 60 GIÂY · @ninhtrinhdev</small>
+<h1>Năm việc trong 12 tháng,<br>mỗi việc một chức danh chủ</h1>
+<table>
+<tr><th>Quý</th><th>Việc</th><th>Chủ</th><th>Đo bằng</th></tr>
+<tr><td>Q1</td><td>Cổng duyệt thay đổi cấu hình kèm kiểm thử hồi quy</td><td>Trưởng phòng Rủi ro AI</td><td>100% thay đổi có biên bản duyệt</td></tr>
+<tr><td>Q1</td><td>Phụ lục hợp đồng NovaLM: cấm dùng dữ liệu huấn luyện, báo sự cố trong 24 giờ</td><td>Trưởng phòng Pháp chế</td><td>1 phụ lục ký; ML-BOM từ 46 lên ≥ 75/100</td></tr>
+<tr><td>Q2</td><td>Kho che dữ liệu theo phiên và phân loại dữ liệu khách hàng</td><td>Giám đốc Sản phẩm khách hàng</td><td>0 giá trị PII thô gửi ra NovaLM</td></tr>
+<tr><td>Q2</td><td>Diễn tập sự cố AI và thông báo 72 giờ</td><td>DPO</td><td>2 buổi; khoanh vùng dưới 30 phút</td></tr>
+<tr><td>Q3</td><td>Niêm phong nhật ký có nhân chứng độc lập, cảnh báo khi tắt rào chắn</td><td>Trưởng nhóm An ninh thông tin</td><td>Phát hiện dưới 15 phút</td></tr>
+</table>
+<aside>Nguồn: capstone/van-hanh/lo-trinh.csv và lo-trinh.md (còn Q3 kiểm định và Q4 đánh giá nội bộ, đào tạo). Mức trưởng thành 2 → 3.</aside>
+</section>
+
+<section id="s4" hidden><small>04 / 04 · QUYẾT ĐỊNH CẦN KÝ · 60 GIÂY · @ninhtrinhdev</small>
+<h1>Ban Giám đốc ký hôm nay:<br>không thay đổi AI nào chạy mà chưa qua cổng duyệt</h1>
+<div class="grid">
+<div><h2>Ký gì</h2>
+<p>Mọi thay đổi cấu hình hệ thống AI phải có <strong>biên bản duyệt</strong> và <strong>kiểm thử đạt trên đúng cấu hình sẽ phát hành</strong>.</p>
+<p>Kèm duyệt ngân sách <strong>240 triệu đồng</strong> năm đầu.</p></div>
+<div><h2>Ai ký, ai thực hiện, hạn</h2>
+<p><strong>Ký:</strong> Ban Giám đốc.</p>
+<p><strong>Thực hiện:</strong> Trưởng phòng Rủi ro AI.</p>
+<p><strong>Hạn ký:</strong> trước ngày bắt đầu Q1.</p>
+<p>Chưa có báo giá hay phê duyệt tài chính.</p></div>
+</div>
+<aside>Nguồn: capstone/bao-ve/bao-ve.md mục 3; ban-giao-buiquyanh9-ai.md (dự toán). Cổng duyệt là biện pháp nhóm đề xuất, không khẳng định luật yêu cầu đúng công cụ này.</aside>
+</section>
+
+<nav><button onclick="show(0)">Sự cố</button> <button onclick="show(1)">Framework</button> <button onclick="show(2)">Năm ưu tiên</button> <button onclick="show(3)">Quyết định ký</button></nav>
+<script>let n=0;function show(i){n=Math.max(0,Math.min(3,i));document.querySelectorAll('section').forEach((s,j)=>s.hidden=j!==n)}addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(n+1);if(e.key==='ArrowLeft')show(n-1)});</script>
+</html>

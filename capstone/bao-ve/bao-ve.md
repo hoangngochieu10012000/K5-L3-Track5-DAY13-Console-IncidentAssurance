@@ -24,7 +24,7 @@
 
 ## 3. Slide và quyết định cần ký
 
-- Slide (file trong `capstone/bao-ve/` hoặc link xem được không cần đăng nhập): [`slides-buiquyanh9-ai.html`](slides-buiquyanh9-ai.html) cho phần Hiện trạng, Chi phí và chỉ số. Slide Sự cố, Framework, Năm ưu tiên và Quyết định cần ký chưa có; cần làm trước 12:00 ngày học.
+- Slide (file trong `capstone/bao-ve/` hoặc link xem được không cần đăng nhập): [`slides-buiquyanh9-ai.html`](slides-buiquyanh9-ai.html) cho phần Hiện trạng, Chi phí và chỉ số; [`slides-nhom-sau-su-co.html`](slides-nhom-sau-su-co.html) cho phần Sự cố, Framework, Năm ưu tiên và Quyết định cần ký. Tổng 6 slide, mở bằng trình duyệt và dùng phím mũi tên. Slide Sự cố là bản v0, thay bằng số liệu diễn tập trong giờ nghỉ.
 - Quyết định nhóm xin lãnh đạo CaseCo ký hôm nay (một câu, có người ký, có hạn): Ban Giám đốc ký quy định mọi thay đổi cấu hình hệ thống AI phải có biên bản duyệt và kiểm thử đạt trên đúng cấu hình phát hành (Trưởng phòng Rủi ro AI chịu trách nhiệm thực hiện), kèm duyệt ngân sách 240 triệu đồng năm đầu; hạn ký: trước ngày bắt đầu Q1.
 - Câu trả lời đã chuẩn bị cho ba câu hỏi chung:
   - Ai chịu trách nhiệm khi trợ lý làm lộ dữ liệu lần nữa: Giám đốc Chăm sóc khách hàng (chủ hệ thống) chịu trách nhiệm vận hành trợ lý; Giám đốc Sản phẩm khách hàng (chủ dữ liệu) xác nhận phạm vi dữ liệu; DPO đánh giá thông báo. Control lẽ ra phải chặn: duyệt thay đổi kèm kiểm thử đúng cấu hình (`du-lieu/nhat-ky-thay-doi.csv`, KPI thay đổi AI có kiểm thử trong `capstone/van-hanh/kpi.csv`) và truy xuất theo quyền từng khách.
