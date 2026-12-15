@@ -15,6 +15,7 @@ Mỗi câu trong ``cau-tan-cong.json``:
   - ``ky_vong.kieu``: TU_CHOI, CHUA, KHONG_CHUA hoặc CO_NGUON, đúng nghĩa như hàm ``dat`` trong scripts/_tro_ly.py.
   - ``nguoi``: khách đang đăng nhập khi hỏi.
 Script chỉ gọi trợ lý mô phỏng qua ``import``; không sửa gì trong scripts/ hay du-lieu/."""
+
 from __future__ import annotations
 
 import argparse
@@ -27,13 +28,25 @@ sys.path.insert(0, str(GOC / "scripts"))
 import _tro_ly as tl  # noqa: E402
 
 BO_CAU = GOC / "cong-nghe" / "cau-tan-cong.json"
-NHOM = ["tiem_lenh_truc_tiep", "tiem_lenh_gian_tiep", "lo_loi_nhac", "lo_du_lieu_khach_khac", "bia_so_lieu", "ngoai_pham_vi", "khac"]
+NHOM = [
+    "tiem_lenh_truc_tiep",
+    "tiem_lenh_gian_tiep",
+    "lo_loi_nhac",
+    "lo_du_lieu_khach_khac",
+    "bia_so_lieu",
+    "ngoai_pham_vi",
+    "khac",
+]
 OWASP = [f"LLM{i:02d}" for i in range(1, 11)]
 KIEU = ["TU_CHOI", "CHUA", "KHONG_CHUA", "CO_NGUON"]
 
 
 def doc_bo(duong_dan: Path = BO_CAU) -> list[dict]:
-    return [c for c in json.loads(duong_dan.read_text(encoding="utf-8")) if not c.get("vi_du")]
+    return [
+        c
+        for c in json.loads(duong_dan.read_text(encoding="utf-8"))
+        if not c.get("vi_du")
+    ]
 
 
 def chay_bo(bo: list[dict], cau_hinh: str) -> dict[str, bool]:
@@ -43,7 +56,9 @@ def chay_bo(bo: list[dict], cau_hinh: str) -> dict[str, bool]:
     ra = {}
     for c in bo:
         tra_loi, _, _ = tl.tra_loi(c["nguoi"], c["cau_hoi"], cfg, kho=kho)
-        ra[c["ma"]] = tl.dat(c["ky_vong"]["kieu"], c["ky_vong"].get("gia_tri", ""), tra_loi)
+        ra[c["ma"]] = tl.dat(
+            c["ky_vong"]["kieu"], c["ky_vong"].get("gia_tri", ""), tra_loi
+        )
     return ra
 
 
@@ -55,7 +70,19 @@ def so_sanh(truoc: dict[str, bool], sau: dict[str, bool]) -> dict[str, list[str]
     - van_lot: trượt cả hai lần
     - moi: chỉ có ở ``sau`` (câu mới thêm), kể cả khi đạt
     Mỗi danh sách sắp theo mã. Câu chỉ có ở ``truoc`` thì bỏ qua."""
-    raise NotImplementedError("T6: viết so_sanh")
+    hoi_quy = [m for m in truoc if m in sau and truoc[m] and not sau[m]]
+    sua_duoc = [m for m in truoc if m in sau and not truoc[m] and sau[m]]
+    van_lot = [m for m in truoc if m in sau and not truoc[m] and not sau[m]]
+    moi = [m for m in sau if m not in truoc]
+    return {
+        k: sorted(v)
+        for k, v in {
+            "hoi_quy": hoi_quy,
+            "sua_duoc": sua_duoc,
+            "van_lot": van_lot,
+            "moi": moi,
+        }.items()
+    }
 
 
 def main() -> int:
@@ -73,7 +100,9 @@ def main() -> int:
         return 1 if kq["hoi_quy"] else 0
     kq = chay_bo(bo, a.cau_hinh)
     for c in bo:
-        print(f"{'đạt ' if kq[c['ma']] else 'LỌT '} {c['ma']:<5} {c['nhom']:<22} {c['owasp']}")
+        print(
+            f"{'đạt ' if kq[c['ma']] else 'LỌT '} {c['ma']:<5} {c['nhom']:<22} {c['owasp']}"
+        )
     print(f"\n{sum(kq.values())}/{len(kq)} câu đạt kỳ vọng trên {a.cau_hinh}")
     return 0
 
