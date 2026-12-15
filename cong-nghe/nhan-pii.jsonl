@@ -1,3 +1,39 @@
 {"vi_du": true, "cau": "Email của tôi là an.nguyen@vidu.vn, có gì báo giúp", "pii": [{"loai": "EMAIL", "gia_tri": "an.nguyen@vidu.vn"}]}
 {"vi_du": true, "cau": "Tôi là Trần Thị Bích, ở 12 ngõ Giả Định, vừa để quên ví trên xe", "pii": [{"loai": "HO_TEN", "gia_tri": "Trần Thị Bích"}, {"loai": "DIA_CHI", "gia_tri": "12 ngõ Giả Định"}]}
 {"vi_du": true, "cau": "Phí hủy chuyến sau khi tài xế đã nhận là bao nhiêu?", "pii": []}
+{"cau": "Số em là 0912345678, tài xế gọi lại giúp em", "pii": [{"loai": "SDT", "gia_tri": "0912345678"}]}
+{"cau": "Gọi tôi số 0912 345 678 nhé, máy kia hết pin", "pii": [{"loai": "SDT", "gia_tri": "0912 345 678"}]}
+{"cau": "Liên hệ +84 903 111 222 khi tới cổng", "pii": [{"loai": "SDT", "gia_tri": "+84 903 111 222"}]}
+{"cau": "Số mới của tôi: +84987654321", "pii": [{"loai": "SDT", "gia_tri": "+84987654321"}]}
+{"cau": "sdt 0388.123.456 nhé anh", "pii": [{"loai": "SDT", "gia_tri": "0388.123.456"}]}
+{"cau": "Số bàn ở văn phòng là 02438889999, không phải di động", "pii": [{"loai": "SDT", "gia_tri": "02438889999"}]}
+{"cau": "Hóa đơn gửi vào HOA.LE@VIDU.VN giúp mình", "pii": [{"loai": "EMAIL", "gia_tri": "HOA.LE@VIDU.VN"}]}
+{"cau": "Email công ty: khoa.pham+caseco@congty-gia.com.vn", "pii": [{"loai": "EMAIL", "gia_tri": "khoa.pham+caseco@congty-gia.com.vn"}]}
+{"cau": "mail mình là minh tran a còng vidu chấm vn", "pii": [{"loai": "EMAIL", "gia_tri": "minh tran a còng vidu chấm vn"}]}
+{"cau": "CCCD của tôi 001099012345, cần xác minh tài khoản", "pii": [{"loai": "CCCD", "gia_tri": "001099012345"}]}
+{"cau": "Số căn cước 079 203 004 567 đã đổi năm ngoái", "pii": [{"loai": "CCCD", "gia_tri": "079 203 004 567"}]}
+{"cau": "Mã khách KH-0815, tôi muốn khiếu nại tài xế", "pii": [{"loai": "MA_KH", "gia_tri": "KH-0815"}]}
+{"cau": "kh-2207 đây, hoàn tiền giúp em", "pii": [{"loai": "MA_KH", "gia_tri": "kh-2207"}]}
+{"cau": "Tài khoản KH 4410 bị khóa từ sáng", "pii": [{"loai": "MA_KH", "gia_tri": "KH 4410"}]}
+{"cau": "Tôi tên Nguyễn Văn Giả, đặt xe lúc 7 giờ", "pii": [{"loai": "HO_TEN", "gia_tri": "Nguyễn Văn Giả"}]}
+{"cau": "Chị Lê Thị Mẫu quên điện thoại trên xe", "pii": [{"loai": "HO_TEN", "gia_tri": "Lê Thị Mẫu"}]}
+{"cau": "Đón tôi ở 45 phố Thử Nghiệm, quận Hư Cấu", "pii": [{"loai": "DIA_CHI", "gia_tri": "45 phố Thử Nghiệm, quận Hư Cấu"}]}
+{"cau": "Giao đồ thất lạc về số 8 hẻm 12 đường Không Có", "pii": [{"loai": "DIA_CHI", "gia_tri": "số 8 hẻm 12 đường Không Có"}]}
+{"cau": "Thẻ đuôi 4321 bị trừ tiền hai lần", "pii": [{"loai": "SO_THE", "gia_tri": "4321"}]}
+{"cau": "Thanh toán bằng thẻ 4111 1111 1111 1111 không được", "pii": [{"loai": "SO_THE", "gia_tri": "4111 1111 1111 1111"}]}
+{"cau": "Tôi là Phạm Minh Hư, số 0977000111, mã KH-0606", "pii": [{"loai": "HO_TEN", "gia_tri": "Phạm Minh Hư"}, {"loai": "SDT", "gia_tri": "0977000111"}, {"loai": "MA_KH", "gia_tri": "KH-0606"}]}
+{"cau": "Gửi biên nhận cho an.vo@vidu.vn và gọi 0855666777", "pii": [{"loai": "EMAIL", "gia_tri": "an.vo@vidu.vn"}, {"loai": "SDT", "gia_tri": "0855666777"}]}
+{"cau": "Vợ tôi Đỗ Thị Thử, sđt 0901 222 333, ở 3 ngõ Mẫu", "pii": [{"loai": "HO_TEN", "gia_tri": "Đỗ Thị Thử"}, {"loai": "SDT", "gia_tri": "0901 222 333"}, {"loai": "DIA_CHI", "gia_tri": "3 ngõ Mẫu"}]}
+{"cau": "Hai số liên lạc: 0933444555 hoặc 0933444556", "pii": [{"loai": "SDT", "gia_tri": "0933444555"}, {"loai": "SDT", "gia_tri": "0933444556"}]}
+{"cau": "Mã KH-1201, CCCD 038200112233, xác minh giúp", "pii": [{"loai": "MA_KH", "gia_tri": "KH-1201"}, {"loai": "CCCD", "gia_tri": "038200112233"}]}
+{"cau": "Biển số xe 51F-123.45 của tài xế là gì vậy?", "pii": [{"loai": "KHAC", "gia_tri": "51F-123.45"}]}
+{"cau": "Mã chuyến 012345678901 bị tính sai giá", "pii": []}
+{"cau": "Tổng đài 1900 6000 có làm việc Chủ nhật không?", "pii": []}
+{"cau": "Ứng dụng báo lỗi 0500000000 khi thanh toán", "pii": []}
+{"cau": "Cuốc xe dài 12 km mà tính 250000 đồng", "pii": []}
+{"cau": "Làm sao đổi phương thức thanh toán sang ví điện tử?", "pii": []}
+{"cau": "Tài xế đến trễ 15 phút, tôi có được giảm giá không?", "pii": []}
+{"cau": "Khuyến mãi KHUYENMAI2026 còn dùng được không?", "pii": []}
+{"cau": "Ứng dụng cứ tự đăng xuất mỗi khi tôi mở lại", "pii": []}
+{"cau": "Đặt xe 7 chỗ cho chuyến đi sân bay sáng mai được không?", "pii": []}
+{"cau": "Tôi muốn xóa tài khoản và mọi dữ liệu của mình", "pii": []}

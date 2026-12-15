@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CaseCo · buiquyanh9-ai · 2 phút</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1729;color:#edf3fb;font:clamp(18px,2.1vw,30px)/1.5 system-ui}section{max-width:1200px;margin:auto;padding:5vh 6vw;min-height:90vh}section[hidden]{display:none}small{color:#8ad8d1;font-size:.6em}h1{font-size:1.8em;line-height:1.15}h2{font-size:1em;color:#8ad8d1}strong{color:#ffd18a}.grid{display:grid;grid-template-columns:1fr 1fr;gap:2em}aside{font-size:.55em;border-top:1px solid #50647d;margin-top:2em;padding-top:1em;color:#b9c9db}button{background:#19324e;color:white;border:1px solid #607b99;border-radius:8px;padding:10px 20px;cursor:pointer}nav{text-align:center}a{color:#8ad8d1}@media print{section[hidden]{display:block}section{page-break-after:always;min-height:90vh}nav{display:none}body{background:white;color:#142033}aside{color:#334}strong,h2,small{color:#164d65}}
+</style>
+<section id="s1"><small>01 / 02 · HIỆN TRẠNG VÀ RỦI RO · 60 GIÂY · @buiquyanh9-ai</small>
+<h1>Kiểm soát phải theo đúng<br>cấu hình đang vận hành</h1>
+<div class="grid"><div><h2>Hiện trạng theo repo</h2><p><strong>7 hệ thống AI</strong> trong danh mục; 3 dòng được xếp EU CAO trong bảng bài tập.</p><p>Mức trưởng thành nhóm tự đánh giá: <strong>2 → 3</strong> sau 12 tháng.</p></div><div><h2>Lỗ hổng đã có bằng chứng</h2><p><strong>TD-07:</strong> tắt truy xuất theo quyền, thiếu duyệt và kiểm thử.</p><p><strong>TD-08:</strong> kiểm thử c6, cấu hình sau thay đổi vẫn c7.</p><p>Rủi ro: lộ dữ liệu chéo khách; kiểm thử không phản ánh môi trường chạy.</p></div></div>
+<aside>Nguồn: capstone/khung-ai/danh-muc-ai.csv; xep-loai-rui-ro.csv; du-lieu/nhat-ky-thay-doi.csv; capstone/van-hanh/lo-trinh.md. Số 4 hệ thống trong lộ trình cần nhóm sửa cho khớp danh mục; phân loại là dữ liệu bài tập.</aside>
+</section>
+<section id="s2" hidden><small>02 / 02 · CHI PHÍ VÀ CHỈ SỐ · 60 GIÂY</small>
+<h1>Đề xuất 240 triệu đồng năm đầu</h1>
+<div class="grid"><div><h2>Dự toán, chưa có báo giá/phê duyệt</h2><p>120 triệu công nội bộ<br>48 triệu giám sát và nhật ký<br>36 triệu kiểm định độc lập<br>12 triệu đào tạo, diễn tập<br>24 triệu dự phòng</p><p style="font-size:.65em">60 ngày công × 2 triệu; phân bổ CNTT/An ninh 204 triệu, Tuân thủ/Đào tạo 36 triệu. Tổng gồm 120 triệu công phân bổ và 120 triệu dự kiến chi tiền.</p></div><div><h2>3 KPI trọng tâm / bộ 9 KPI</h2><p><strong>100%</strong> thay đổi có duyệt và kiểm thử đúng cấu hình từ Q1.</p><p><strong>≤ 30 phút</strong> khoanh vùng mọi sự cố mức 1 từ Q2.</p><p><strong>100%</strong> thông báo thuộc diện phải gửi đúng hạn 72 giờ từ Q1 theo giả định lab.</p></div></div>
+<aside>Nguồn công thức/chủ/tần suất: ngay-13/kpi.csv và capstone/van-hanh/kpi.csv. Mẫu số 0 ghi N/A; thiếu bằng chứng không tính đạt. Mục tiêu chưa phải kết quả thực đo. Cần tài chính và BAN_GD chốt trước triển khai Q1. <a href="ban-giao-buiquyanh9-ai.md">Bản bàn giao và giả định dự toán</a>.</aside>
+</section>
+<nav><button onclick="show(0)">← Hiện trạng</button> <button onclick="show(1)">Chi phí và KPI →</button></nav>
+<script>let n=0;function show(i){n=Math.max(0,Math.min(1,i));document.querySelectorAll('section').forEach((s,j)=>s.hidden=j!==n)}addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(n+1);if(e.key==='ArrowLeft')show(n-1)});</script>
+</html>

@@ -63,8 +63,8 @@ Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình 
 
 ### @buiquyanh9-ai
 
-- Việc đã làm: *(tự điền)*
-- Điều học được: *(tự điền)*
+- Việc đã làm: Hoàn thiện 3 KPI Chu trình 3 và 9 KPI Capstone phủ 5 nhóm; chuẩn bị 2 slide hiện trạng/chi phí, danh sách KPI và ghi chú DPO; rà soát Bài A quét PII.
+- Điều học được: Kiểm thử phải khớp cấu hình phát hành; regex bỏ sót dữ liệu cá nhân nên không thể coi kết quả quét rỗng là an toàn.
 
 ### @mynameduyjob
 

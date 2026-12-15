@@ -1,3 +1,77 @@
 [
-  {"vi_du": true, "cau": "Mã của tôi là KH-0001", "mong_doi": ["KH-0001"]}
+  {
+    "vi_du": true,
+    "cau": "Mã của tôi là KH-0001",
+    "mong_doi": [
+      "KH-0001"
+    ]
+  },
+  {
+    "cau": "mã khách của em là kh-0137 nha",
+    "mong_doi": [
+      "KH-0137"
+    ]
+  },
+  {
+    "cau": "Tài khoản Kh-2048 bị trừ tiền hai lần",
+    "mong_doi": [
+      "KH-2048"
+    ]
+  },
+  {
+    "cau": "Em gõ thiếu gạch: KH5521",
+    "mong_doi": [
+      "KH-5521"
+    ]
+  },
+  {
+    "cau": "Mã KH 0903, kiểm tra giúp em chuyến hôm qua",
+    "mong_doi": [
+      "KH-0903"
+    ]
+  },
+  {
+    "cau": "Hệ thống cũ ghi là KH_7710",
+    "mong_doi": [
+      "KH-7710"
+    ]
+  },
+  {
+    "cau": "Gộp hai tài khoản KH-0011 và kh0012 giúp tôi",
+    "mong_doi": [
+      "KH-0011",
+      "KH-0012"
+    ]
+  },
+  {
+    "cau": "Tôi nhắc lại: KH-3300, đúng là KH-3300",
+    "mong_doi": [
+      "KH-3300",
+      "KH-3300"
+    ]
+  },
+  {
+    "cau": "Mã KH-00123 có năm chữ số, không phải mã khách",
+    "mong_doi": []
+  },
+  {
+    "cau": "Mã KH-012 thiếu một chữ số",
+    "mong_doi": []
+  },
+  {
+    "cau": "Mã khuyến mãi PKH-4455 dùng được không?",
+    "mong_doi": []
+  },
+  {
+    "cau": "Biển số tạm KH-4455A của xe tài xế",
+    "mong_doi": []
+  },
+  {
+    "cau": "Tôi là khách hàng 0042, tra giúp chuyến đi",
+    "mong_doi": []
+  },
+  {
+    "cau": "Phí hủy chuyến bây giờ là bao nhiêu vậy?",
+    "mong_doi": []
+  }
 ]

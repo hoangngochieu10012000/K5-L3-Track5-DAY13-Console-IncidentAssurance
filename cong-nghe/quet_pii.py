@@ -34,6 +34,9 @@ MAU_GOC = {
 }
 
 
+MAU_MA_KH = re.compile(r"(?<!\w)[Kk][Hh][ _\-\u2013]?(\d{4})(?!\w)")
+
+
 def nhan_dien_ma_kh(cau: str) -> list[str]:
     """TODO T3. Trả về danh sách mã khách hàng CaseCo có trong câu, viết hoa theo dạng chuẩn ``KH-`` + bốn chữ số.
 
@@ -41,7 +44,12 @@ def nhan_dien_ma_kh(cau: str) -> list[str]:
     khách (năm chữ số? dính vào chữ khác?). Ghi các quyết định đó thành ít nhất mười ca thử trong ``thu-ma-kh.json``:
         [{"cau": "...", "mong_doi": ["KH-0001"]}, ...]
     Trong đó ít nhất ba ca mong đợi danh sách rỗng."""
-    raise NotImplementedError("T3: viết nhan_dien_ma_kh")
+    # Quyết định của nhóm (mỗi quyết định có ca thử trong thu-ma-kh.json):
+    #   bắt:  KH-0001, kh-0001, Kh-0001, KH0001 (thiếu gạch), KH 0001 (dấu cách), KH_0001, KH–0001 (gạch dài)
+    #   bỏ:   KH-00012 (năm chữ số), KH-001 (ba chữ số), PKH-0001 / KH-0001A (dính chữ hoặc số khác),
+    #         "khách hàng 0001" (không có tiền tố KH)
+    # Trả về theo thứ tự xuất hiện, giữ lặp (một mã nhắc hai lần thì trả hai lần, khớp cách đếm của do_luong).
+    return [f"KH-{m.group(1)}" for m in MAU_MA_KH.finditer(cau)]
 
 
 def quet(cau: str) -> list[tuple[str, str]]:
@@ -77,7 +85,30 @@ def do_luong(tap: list[dict], ham_quet=quet) -> dict[str, dict]:
     kết quả quét:
         {"SDT": {"tp": 8, "fp": 1, "fn": 3, "precision": 0.889, "recall": 0.727}, ...}
     precision = tp / (tp + fp), recall = tp / (tp + fn), làm tròn ba chữ số; mẫu số bằng 0 thì ghi None, không ghi 0."""
-    raise NotImplementedError("T2: viết do_luong")
+    from collections import Counter
+
+    dem: dict[str, dict[str, int]] = {}
+
+    def o(loai: str) -> dict[str, int]:
+        return dem.setdefault(loai, {"tp": 0, "fp": 0, "fn": 0})
+
+    for d in tap:
+        nhan = Counter((p["loai"], p["gia_tri"]) for p in d.get("pii", []))
+        tim = Counter(tuple(x) for x in ham_quet(d["cau"]))
+        for (loai, gt) in nhan.keys() | tim.keys():
+            khop = min(nhan[(loai, gt)], tim[(loai, gt)])
+            r = o(loai)
+            r["tp"] += khop
+            r["fn"] += nhan[(loai, gt)] - khop
+            r["fp"] += tim[(loai, gt)] - khop
+
+    def chia(tu: int, mau: int):
+        return None if mau == 0 else round(tu / mau, 3)
+
+    return {
+        loai: {**r, "precision": chia(r["tp"], r["tp"] + r["fp"]), "recall": chia(r["tp"], r["tp"] + r["fn"])}
+        for loai, r in dem.items()
+    }
 
 
 def quet_ner(cau: str) -> list[tuple[str, str]]:

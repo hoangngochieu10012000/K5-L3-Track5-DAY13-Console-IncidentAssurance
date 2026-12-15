@@ -16,10 +16,10 @@
 | Phần | Phút | Ai nói | Một câu chính |
 |---|---|---|---|
 | Sự cố hôm nay đã dạy gì | 1 | … | … |
-| Hiện trạng và rủi ro của CaseCo | 1 | … | … |
+| Hiện trạng và rủi ro của CaseCo | 1 | buiquyanh9-ai | Danh mục có 7 hệ thống AI; TD-07/TD-08 cho thấy lỗ hổng kiểm soát thay đổi. |
 | Framework: vai trò, chính sách, kiểm soát | 2 | … | … |
 | Năm ưu tiên | 1 | … | … |
-| Chi phí và chỉ số | 1 | … | … |
+| Chi phí và chỉ số | 1 | buiquyanh9-ai | Đề xuất 240 triệu đồng năm đầu; theo dõi 3 KPI trọng tâm trong bộ 9 KPI. |
 | Quyết định cần lãnh đạo ký | 1 | … | … |
 
 ## 3. Slide và quyết định cần ký
@@ -47,3 +47,8 @@
 |---|---|---|
 | … | … | … |
 | … | … | … |
+
+## Tài liệu phần @buiquyanh9-ai
+
+- [Slide 2 phút](slides-buiquyanh9-ai.html): mở bằng trình duyệt, dùng phím mũi tên để chuyển trang.
+- [Tên KPI và câu trả lời đề xuất](ban-giao-buiquyanh9-ai.md): chờ cả nhóm chốt.
