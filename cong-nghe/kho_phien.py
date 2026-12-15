@@ -15,30 +15,70 @@ Ràng buộc (bộ kiểm sẽ thử từng ý):
   6. Thẻ không chứa giá trị gốc hay mảnh băm của nó (thẻ lọt ra nhật ký cũng không lộ gì).
 
 Chỉ dùng thư viện chuẩn. Không ghi giá trị gốc ra đĩa."""
+
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 
-from quet_pii import quet
+from quet_pii import MAU_GOC, MAU_MA_KH, quet  # noqa: F401  (quet giữ để ràng buộc 1 đối chiếu cùng bộ quét)
+
+_THE = re.compile(r"<([A-Z_]+)_(\d+)>")
 
 
 class KhoPhien:
     def __init__(self) -> None:
-        # TODO T5: chọn cấu trúc lưu. Gợi ý: dict phien -> {gia_tri: the} và dict phien -> {the: gia_tri}.
-        pass
+        # Mỗi phiên có hai bảng: giá trị gốc -> thẻ (để cùng giá trị ra cùng thẻ), thẻ -> giá trị gốc (để mở lại),
+        # và bộ đếm theo loại. Chỉ nằm trong bộ nhớ, không ghi ra đĩa.
+        self._xuoi: dict[str, dict[tuple[str, str], str]] = {}
+        self._nguoc: dict[str, dict[str, str]] = {}
+        self._dem: dict[str, dict[str, int]] = {}
+
+    def _khoang(self, van_ban: str) -> list[tuple[int, int, str]]:
+        """Vị trí (đầu, cuối, loại) của mọi giá trị cần che, theo văn bản gốc. Mã khách lấy theo vị trí vì
+        ``quet`` trả về dạng chuẩn ``KH-0001`` còn câu có thể viết ``kh 0001``."""
+        ds = [
+            (m.start(), m.end(), loai)
+            for loai, mau in MAU_GOC.items()
+            for m in mau.finditer(van_ban)
+        ]
+        ds += [(m.start(), m.end(), "MA_KH") for m in MAU_MA_KH.finditer(van_ban)]
+        ds.sort(key=lambda x: (x[0], -(x[1] - x[0])))
+        ra: list[tuple[int, int, str]] = []
+        for d in ds:
+            if not ra or d[0] >= ra[-1][1]:  # bỏ khoảng chồng lên khoảng trước
+                ra.append(d)
+        return ra
 
     def che(self, phien: str, van_ban: str) -> str:
-        """TODO T5. Thay mọi giá trị ``quet(van_ban)`` tìm thấy bằng thẻ dạng ``<LOAI_n>`` (n đếm theo phiên và loại)."""
-        raise NotImplementedError("T5: viết che")
+        """Thay mọi giá trị ``quet(van_ban)`` tìm thấy bằng thẻ dạng ``<LOAI_n>`` (n đếm theo phiên và loại)."""
+        xuoi = self._xuoi.setdefault(phien, {})
+        nguoc = self._nguoc.setdefault(phien, {})
+        dem = self._dem.setdefault(phien, {})
+        ra, cuoi = [], 0
+        for dau, ket, loai in self._khoang(van_ban):
+            gia_tri = van_ban[dau:ket]
+            the = xuoi.get((loai, gia_tri))
+            if the is None:
+                dem[loai] = dem.get(loai, 0) + 1
+                the = f"<{loai}_{dem[loai]}>"
+                xuoi[(loai, gia_tri)] = the
+                nguoc[the] = gia_tri
+            ra += [van_ban[cuoi:dau], the]
+            cuoi = ket
+        ra.append(van_ban[cuoi:])
+        return "".join(ra)
 
     def mo(self, phien: str, van_ban: str) -> str:
-        """TODO T5. Thay các thẻ của phiên này bằng giá trị gốc; thẻ lạ hoặc thẻ của phiên khác để nguyên."""
-        raise NotImplementedError("T5: viết mo")
+        """Thay các thẻ của phiên này bằng giá trị gốc; thẻ lạ hoặc thẻ của phiên khác để nguyên."""
+        nguoc = self._nguoc.get(phien, {})
+        return _THE.sub(lambda m: nguoc.get(m.group(0), m.group(0)), van_ban)
 
     def dong(self, phien: str) -> None:
-        """TODO T5. Xóa mọi ánh xạ của phiên. Gọi khi khách đăng xuất hoặc hết phiên."""
-        raise NotImplementedError("T5: viết dong")
+        """Xóa mọi ánh xạ của phiên. Gọi khi khách đăng xuất hoặc hết phiên."""
+        for bang in (self._xuoi, self._nguoc, self._dem):
+            bang.pop(phien, None)
 
 
 def main() -> int:
